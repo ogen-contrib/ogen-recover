@@ -1,5 +1,5 @@
 {
-  description = "ogen-recover — ogen-native panic recovery middleware";
+  description = "ogenrecover — ogen-native panic recovery middleware";
 
   nixConfig = {
     extra-substituters = [ "https://ralch.cachix.org" ];
@@ -26,7 +26,7 @@
       in
       {
         devShells.default = pkgs.mkShell {
-          name = "ogen-recover";
+          name = "ogenrecover";
           packages = [
             devcontainer-env.packages.${system}.default
             pkgs.go_1_27

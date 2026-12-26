@@ -12,7 +12,7 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	"github.com/ogen-contrib/ogen-recover"
+	"github.com/ogen-contrib/ogenrecover"
 )
 
 var _ = Describe("Middleware and PanicError", func() {

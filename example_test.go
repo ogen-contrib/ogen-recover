@@ -9,7 +9,7 @@ import (
 
 	"github.com/ogen-go/ogen/middleware"
 
-	"github.com/ogen-contrib/ogen-recover"
+	"github.com/ogen-contrib/ogenrecover"
 )
 
 type exampleRoute struct {

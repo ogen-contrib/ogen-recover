@@ -16,6 +16,6 @@
 //
 // By default, ogenrecover never leaks raw panic values or stack traces in HTTP
 // responses or [PanicError.Error]. Observability libraries such as
-// github.com/ogen-contrib/ogen-slog and github.com/ogen-contrib/ogen-otel
+// github.com/ogen-contrib/ogenslog and github.com/ogen-contrib/ogenotel
 // compose cleanly via repeatable [WithOnPanic] hooks.
 package ogenrecover

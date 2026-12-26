@@ -1,4 +1,4 @@
-module github.com/ogen-contrib/ogen-recover
+module github.com/ogen-contrib/ogenrecover
 
 go 1.27.0
 

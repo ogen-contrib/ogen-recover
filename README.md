@@ -1,9 +1,9 @@
-# ogen-recover
+# ogenrecover
 
-[![CI](https://github.com/ogen-contrib/ogen-recover/actions/workflows/ci.yml/badge.svg)](https://github.com/ogen-contrib/ogen-recover/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/ogen-contrib/ogen-recover?include_prereleases)](https://github.com/ogen-contrib/ogen-recover/releases)
-[![Go Reference](https://pkg.go.dev/badge/github.com/ogen-contrib/ogen-recover.svg)](https://pkg.go.dev/github.com/ogen-contrib/ogen-recover)
-[![License](https://img.shields.io/github/license/ogen-contrib/ogen-recover)](LICENSE)
+[![CI](https://github.com/ogen-contrib/ogenrecover/actions/workflows/ci.yml/badge.svg)](https://github.com/ogen-contrib/ogenrecover/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ogen-contrib/ogenrecover?include_prereleases)](https://github.com/ogen-contrib/ogenrecover/releases)
+[![Go Reference](https://pkg.go.dev/badge/github.com/ogen-contrib/ogenrecover.svg)](https://pkg.go.dev/github.com/ogen-contrib/ogenrecover)
+[![License](https://img.shields.io/github/license/ogen-contrib/ogenrecover)](LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![ogen](https://img.shields.io/badge/ogen-v1-blue)](https://github.com/ogen-go/ogen)
 
@@ -15,13 +15,13 @@
   - `Wrap` / `WrapHandler` guards the outer `net/http.Handler` boundary (routing, parameter/body decoding, `Handler.NewError`, and response encoding) with **lazy `FindPath` route resolution**—zero routing overhead on normal requests.
   - `Middleware` guards generated ogen operation handlers, converting handler panics into typed `*PanicError` values so `Handler.NewError` can format native OpenAPI error responses without triggering duplicate outer recovery.
 - **Privacy-safe by default:** Never leaks raw panic values or stack traces in default HTTP `500 Internal Server Error` responses or `PanicError.Error()` (`"panic (<type>)"`).
-- **Composable observability hooks:** Repeatable `WithOnPanic` callbacks integrate cleanly with [`ogen-slog`](https://github.com/ogen-contrib/ogen-slog) and [`ogen-otel`](https://github.com/ogen-contrib/ogen-otel) with zero dependency on either library.
+- **Composable observability hooks:** Repeatable `WithOnPanic` callbacks integrate cleanly with [`ogenslog`](https://github.com/ogen-contrib/ogenslog) and [`ogenotel`](https://github.com/ogen-contrib/ogenotel) with zero dependency on either library.
 - **Correct HTTP semantics:** Always re-panics `http.ErrAbortHandler` untouched, tracks only final non-1xx `WriteHeader` / `Write` calls (so `100 Continue` / `103 Early Hints` do not suppress 500 error writing), and implements `Unwrap() http.ResponseWriter` for full `http.ResponseController` compatibility.
 
 ## Installation
 
 ```bash
-go get github.com/ogen-contrib/ogen-recover
+go get github.com/ogen-contrib/ogenrecover
 ```
 
 ## Usage
@@ -36,7 +36,7 @@ httpHandler := ogenrecover.Wrap(server)
 
 For non-`FindPath` handlers such as `WebhookServer.Handler(name)`, OpenAPI documentation endpoints, or health probes, use `ogenrecover.WrapHandler(next, opts...)`.
 
-### Composing with `ogen-slog`, `ogen-otel`, and RFC 9457
+### Composing with `ogenslog`, `ogenotel`, and RFC 9457
 
 ```go
 handler := ogenrecover.WrapHandler(

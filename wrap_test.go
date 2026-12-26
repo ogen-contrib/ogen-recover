@@ -14,7 +14,7 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	"github.com/ogen-contrib/ogen-recover"
+	"github.com/ogen-contrib/ogenrecover"
 )
 
 type controllerRecorder struct {
